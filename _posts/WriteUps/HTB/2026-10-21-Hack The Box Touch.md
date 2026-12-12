@@ -7,8 +7,6 @@ tags: [hackthebox, windows, kiosk-escape, mysql-udf, privilege-escalation, infor
 description: "A beginner-friendly walkthrough of HTB's Touch machine (Season 12, Easy Windows):"
 ---
 
-> **Note:** This writeup is published after the machine retired, in line with Hack The Box's policy of only permitting writeups for retired machines.
-
 This writeup provides a detailed, beginner-friendly walkthrough of **Touch**, an Easy-rated Windows machine from **Hack The Box Season 12**. Despite the Easy rating, Touch delivers a surprisingly complete kill chain: an information-disclosure endpoint, a default credential, credentials sitting in plain sight, a locked-down check-in kiosk we have to escape, and finally a jump to `SYSTEM` by abusing a MySQL User-Defined Function.
 
 Touch continues a storyline from the earlier **Layover** machine — we reuse a passenger name and booking reference discovered there. It's a nice reminder that real attackers rarely start from nothing; they carry context forward and look for where it still works.
