@@ -146,7 +146,7 @@ Clicking **Join** takes us to `/invite`, the page that gates registration behind
 ![The /invite page, asking for an invite code before an account can be created](/images/WriteUps/HTB/TwoMillion/figure4-invite-page.png)
 *Figure 4: The `/invite` page. No code, no account — exactly the entry test the old site used.*
 
-> **🧠 Think First!** The site is a copy of the old HackTheBox website, and the join page asks for an invite code. Before you try to guess one, where would the browser get the logic that checks or creates that code?
+> The site is a copy of the old HackTheBox website, and the join page asks for an invite code. Before you try to guess one, where would the browser get the logic that checks or creates that code?
 
 ---
 
@@ -403,7 +403,7 @@ The `user` routes are no surprise — they're the ones a normal member would hit
 - **`PUT /api/v1/admin/settings/update`** — "Update user settings." A settings-update route accessible to us is a classic place to look for a way to change something we shouldn't, like our own privilege level.
 - **`POST /api/v1/admin/vpn/generate`** — "Generate VPN for specific user." Generating a VPN config means the server is almost certainly running a command with our input somewhere.
 
-> **🧠 Think First!** We're a brand-new, low-privilege user. One admin route merely *checks* if we're an admin; another lets us *update settings*. If the settings-update endpoint doesn't carefully restrict **which** settings we can change, what might we be able to set on our own account?
+> We're a brand-new, low-privilege user. One admin route merely *checks* if we're an admin; another lets us *update settings*. If the settings-update endpoint doesn't carefully restrict **which** settings we can change, what might we be able to set on our own account?
 
 ---
 
@@ -485,9 +485,6 @@ curl -s -X GET http://2million.htb/api/v1/admin/auth \
 
 `true`. We're an administrator. With that, the `POST /api/v1/admin/vpn/generate` route — "Generate VPN for specific user" — is now open to us, and that's where the real foothold is hiding.
 
-> This is a textbook **Broken Access Control** flaw, combined with **mass assignment**: a sensitive, privilege-granting field (`is_admin`) is writable straight from user input, on an endpoint that never verifies the caller is actually an admin.
-{: .prompt-warning }
-
 ---
 
 ## What is Command Injection?
@@ -565,7 +562,7 @@ curl -s -X POST http://2million.htb/api/v1/admin/vpn/generate \
 
 Nothing comes back. This is important and **not** a failure: the certificate generation no longer produces a valid profile to echo (so the HTTP body is empty), but there's every reason to believe our `id` still executed server-side — its output simply isn't included in the response. This is **blind command injection**: we can run commands, but we can't read their output through the web page.
 
-> **🧠 Think First!** If you can run a command on the server but can't see its output, how do you confirm it ran — and how do you turn "run one command" into interactive access? The answer to both is the same: make the server reach out to *you*.
+> If you can run a command on the server but can't see its output, how do you confirm it ran — and how do you turn "run one command" into interactive access? The answer to both is the same: make the server reach out to *you*.
 {: .prompt-tip }
 
 ### From Blind Injection to a Reverse Shell
